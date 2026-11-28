@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Skyfall Isles: a floating voxel island you can mine and build on, where pressing G turns gravity upside down"></canvas>
+  <div id="vignette"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-corner left">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Crystals</span>
+        <span class="stat-value small" id="crystals">0 / 26</span>
+      </div>
+    </div>
+    <div class="hud-corner right">
+      <div class="stat">
+        <span class="stat-label">Lives</span>
+        <span class="stat-value" id="lives">♥♥♥</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value small" id="time">0:00</span>
+      </div>
+    </div>
+
+    <div id="gravity-badge" class="hidden">Gravity Inverted</div>
+    <div id="target-name"></div>
+    <div id="crosshair"><span></span><span></span></div>
+    <div id="toast"></div>
+
+    <div id="hotbar">
+      <div class="slot" data-slot="0"><em>1</em><b>Ember</b><i style="background:#f39040"></i></div>
+      <div class="slot" data-slot="1"><em>2</em><b>Chalk</b><i style="background:#aac8da"></i></div>
+      <div class="slot" data-slot="2"><em>3</em><b>Moss</b><i style="background:#6dab58"></i></div>
+    </div>
+
+    <div id="hint">
+      <span>WASD / Arrows move</span><span>Mouse aim</span><span>Click mine</span><span>Right click build</span><span>Space jump</span><span class="key">G flip gravity</span>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-card">
+      <p class="kicker">A voxel sandbox with one broken rule</p>
+      <h1>Skyfall<span>Isles</span></h1>
+      <p class="tagline">Mine the floating meadow, gather its crystals — then press <span class="key">G</span> and fall <em>up</em> to the island's underside.</p>
+      <div class="controls">
+        <div><span class="key">WASD</span> walk</div>
+        <div><span class="key">Mouse</span> look</div>
+        <div><span class="key">Click</span> mine</div>
+        <div><span class="key">Right click</span> build</div>
+        <div><span class="key">Space</span> jump</div>
+        <div><span class="key">G</span> flip gravity</div>
+      </div>
+      <button id="start" type="button">Start Mining</button>
+      <p class="footnote">3 lives · fall in the void and one is gone · 26 crystals glow below and above</p>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="title-card narrow">
+      <p class="kicker" id="over-kicker">The void takes its toll</p>
+      <h2 id="over-title">Out of lives</h2>
+      <p class="tagline" id="over-text">You fell past the isles.</p>
+      <div class="result-row">
+        <div><span class="stat-label">Score</span><span class="result" id="over-score">0</span></div>
+        <div><span class="stat-label">Crystals</span><span class="result" id="over-crystals">0 / 26</span></div>
+        <div><span class="stat-label">Time</span><span class="result" id="over-time">0:00</span></div>
+      </div>
+      <button id="restart" type="button">Fall Again</button>
+      <p class="footnote">or press <span class="key">R</span></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
